@@ -1,0 +1,160 @@
+{% extends 'base.html'%}
+{% block title %} menu {% endblock title %}
+{% block body %}
+{% load cart %}
+{% if products %}
+{% if from_search %}
+  <h3 class="text-center py-4">Search results</h3>
+{% else %}
+  <h2 class="text-center py-4">Check Our <span class="text-danger">Menu</span></h2>
+{% endif %}
+
+
+
+<!-- Category Filter Buttons -->
+ 
+<div class="container text-center mb-4">
+
+    <button type="button" class="filter-link mx-3 btn-sm" onclick="filterMenu('all')">All</button>
+    
+    {% for category in categories %}
+        <button type="button" class="filter-link mx-3 " onclick="filterMenu('{{ category.name }}')">
+            {{ category.name }}
+        </button>
+    {% endfor %}
+    {% else %}
+  <div class="text-center my-5">
+<div class="d-flex justify-content-center align-items-center min-vh-50 mb-3">
+  <img src="/static/sorry.jpg" class="rounded" alt="Sorry, no item available" 
+       style="max-width: 300px; max-height: 300px; width: 100%; height: auto;">
+</div>
+
+   
+<h4 class="fw-semibold text-secondary fs-4">That item is not on the menu yet.</h4>
+    <a href="/menu" class="btn btn-danger mt-3">Back to Menu</a>
+  </div>
+{% endif %}
+
+
+
+
+
+</div>
+
+<style>
+    .filter-link {
+        background: none;
+        border: none;
+        color: #212529;
+        font-size: 1.25rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: color 0.3s, transform 0.2s;
+    }
+
+    .filter-link:hover {
+        color:rgb(253, 13, 13);
+        transform: scale(1.05);
+    }
+
+    .filter-link:focus {
+        outline: none;
+    }
+</style>
+
+
+
+
+<div class=" ">
+
+
+
+    <div id="menu_row" class="d-flex justify-content-center flex-wrap">
+        {% for product in products %}
+        <div class="card m-4 shadow filter-item {{ product.category.name }}" id="{{ product.id }}" style="width: 18rem;">
+            <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}" style="height: 250px; object-fit: cover;">
+
+            <div class="card-body py-1">
+                <h5 class="card-title text-center py-0 fs-5">{{ product.name }}</h5>
+                <h5 class="card-title text-center py-0 fs-5">{{ product.price }}$</h5>
+            
+            </div>
+
+            <div class="bg-light px-3">
+                {% if product|is_in_cart:request.session.cart %}
+
+
+                <div class="d-flex justify-content-between ">
+                    <form action="{% url 'menu' %}#{{ product.id }}" method="POST" class="d-flex align-items-center">
+
+
+                        {% csrf_token %}
+                        <input type="hidden" name="product" value="{{ product.id }}">
+                        <input type="hidden" name="remove" value="True">
+                        <button type="submit" class="btn btn-sm btn-danger text-start fs-6">-</button>
+                    </form>
+    
+                    <span class="align-self-center fs-5">{{ product|cart_quantity:request.session.cart }}</span>
+    
+                    <form action="{% url 'menu' %}#{{ product.id }}" method="POST">
+                        {% csrf_token %}
+                        <input type="hidden" name="product" value="{{ product.id }}">
+                        <button type="submit" class="btn btn-sm btn-danger text-end fs-6">+</button>
+                    </form>
+    
+                    
+
+
+
+                </div>
+
+
+
+
+
+
+                {% else %}
+                
+                <form action="{% url 'menu' %}#{{ product.id }}" method="POST">
+                    {% csrf_token %}
+                    <input type="hidden" name="product" value="{{ product.id }}">
+                    
+                    <div class="d-flex justify-content-center">
+                        <button type="submit" class="btn btn-danger fs-6 ">Add to Cart</button>
+                    </div>
+                    
+                    
+                </form>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+
+
+
+
+
+
+    
+
+
+</div>
+{% endblock body %}
+
+
+{% block js %}
+<script>
+function filterMenu(category) {
+    const items = document.querySelectorAll('.filter-item');
+    items.forEach(item => {
+        if (category === 'all' || item.classList.contains(category)) {
+            item.style.display = 'block';
+        } else {
+            item.style.display = 'none';
+        }
+    });
+}
+</script>
+{% endblock %}

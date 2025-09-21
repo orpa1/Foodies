@@ -1,0 +1,57 @@
+{% extends 'base.html'%} {% block title %} home {% endblock title %}
+{% block body %}
+
+<!-- <div id="home">
+  <div id="home_content">
+
+
+    <h1 class="fw-bold">
+      Foodies
+    </h1>
+    <h2 class="fw-bold">Enjoy The Organic Food</h2>
+
+
+
+  </div>
+
+
+</div> -->
+
+
+<!-- Hero Start -->
+<div class="container-fluid bg-light py-4 my-6 mt-0 pt-0">
+  <div class="container ">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-7 col-md-12 mt-0">
+        <small class="d-inline-block fw-bold text-dark text-uppercase bg-light border border-danger rounded-pill px-4 py-1 mb-4 animated bounceInDown">
+          Welcome to Foodies
+        </small>
+        <h1 class="display-3 mb-4 animated bounceInDown " style="line-height: 1.5;">
+          Enjoy <span class="text-danger">Organic</span> & Fresh Food with <span class="text-danger">Foodies</span>
+        </h1>
+                <!-- <h1 class="display-3 mb-4 pe-5 animated bounceInDown fw-bold" style="line-height: 1.5;">
+          Enjoy Your                 Delicious <span class="text-danger">Food</span>
+        </h1> -->
+        <a href="/menu" class="btn btn-danger border-0 rounded-pill py-3 px-4   ">
+          Order Now
+        </a>
+      </div>
+      <div class="col-lg-5 col-md-12">
+        <img src="/static/hero.png" class="img-fluid rounded animated zoomIn" alt="Foodies Hero Image">
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Hero End -->
+
+
+
+{% endblock body %}
+{% block js %}
+    {% if thank %}
+    <script>
+        localStorage.clear();
+        console.log("localStorage cleared after successful checkout.");
+    </script>
+    {% endif %}
+{% endblock %}

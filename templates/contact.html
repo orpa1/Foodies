@@ -1,0 +1,138 @@
+{% extends 'base.html'%}
+
+{% block title %}
+contact
+{% endblock title %}
+{% block body %}
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="container" data-aos="fade-up" data-aos-delay="100">
+
+
+        <div class="row gy-4">
+
+          <div class="row gy-4">
+
+  <!-- Address -->
+  <div class="col-md-6">
+    <div class="info-item d-flex align-items-center shadow ps-4" data-aos="fade-up" data-aos-delay="200">
+      <i class="bi bi-geo-alt d-flex justify-content-center align-items-center rounded-circle bg-danger text-white p-3 fs-4 me-2"></i>
+      <div>
+        <h5 class="text-secondary mt-4 fw-bold mb-1">Address</h5>
+        <p>9HCX+PQX, In front of Mohila College Rd, Rajshahi 6100, Bangladesh</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Call Us -->
+  <div class="col-md-6">
+    <div class="info-item d-flex align-items-center shadow ps-4" data-aos="fade-up" data-aos-delay="300">
+      <i class="bi bi-telephone d-flex justify-content-center align-items-center rounded-circle bg-danger text-white p-3 fs-4 me-2"></i>
+      <div>
+        <h5 class="text-secondary mt-4 fw-bold mb-1">Call Us</h5>
+        <p>+880-2-12345678</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Email -->
+  <div class="col-md-6">
+    <div class="info-item d-flex align-items-center shadow ps-4" data-aos="fade-up" data-aos-delay="400">
+      <i class="bi bi-envelope d-flex justify-content-center align-items-center rounded-circle bg-danger text-white p-3 fs-4 me-2"></i>
+      <div>
+        <h5 class="text-secondary mt-4 fw-bold mb-1">Email Us</h5>
+        <p>Foodies@gmail.com</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Opening Hours -->
+  <div class="col-md-6">
+    <div class="info-item d-flex align-items-center shadow ps-4" data-aos="fade-up" data-aos-delay="500">
+      <i class="bi bi-clock d-flex justify-content-center align-items-center rounded-circle bg-danger text-white p-3 fs-4 me-2"></i>
+      <div>
+        <h5 class="text-secondary mt-4 fw-bold mb-1">Opening Hours</h5>
+        <p><strong>Saturday-Thursday:</strong> 9AM - 9PM; <strong>Friday:</strong> Closed</p>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+          </div><!-- End Info Item -->
+
+        </div>
+
+
+
+
+  <div class="container py-5 pt-5" >
+    <div class="text-center mb-5">
+      <h2>Have Any Query? <span class="text-danger">Contact Us</span></h2>
+    </div>
+    <div class="row justify-content-center">
+  <div class="col-lg-7">
+    <form method="post" action="/contact">
+      {% csrf_token %}
+      <div class="row g-3">
+
+        <!-- Name -->
+        <div class="col-md-6">
+          <div class="form-floating">
+            <input type="text" class="form-control" id="name" name="name" placeholder="Your Name" required>
+            <label for="name">Your Name</label>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="col-md-6">
+          <div class="form-floating">
+            <input type="email" class="form-control" id="email" name="email" placeholder="Your Email" required>
+            <label for="email">Your Email</label>
+          </div>
+        </div>
+
+        <!-- Phone -->
+        <div class="col-12">
+          <div class="form-floating">
+            <input type="tel" class="form-control" id="phone" name="phone" placeholder="Phone Number" required>
+            <label for="phone">Phone Number</label>
+          </div>
+        </div>
+
+        <!-- Message -->
+        <div class="col-12">
+          <div class="form-floating">
+            <textarea class="form-control" placeholder="Message" id="desc" name="desc" style="height: 150px" required></textarea>
+            <label for="desc">Message</label>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="col-12">
+          <button type="submit" class="btn btn-danger w-100 py-3">Send Message</button>
+        </div>
+
+      </div>
+    </form>
+  </div>
+</div>
+
+
+  </div>
+
+
+
+
+{% endblock body %}

@@ -1,0 +1,126 @@
+{% extends 'base.html'%}
+
+{% block title %}
+cart
+{% endblock title %}
+
+{% block body %}
+
+{% load cart %}
+<div class="vh-100">
+  {% if products %}
+    <h2 class="text-center my-3">Your Cart </h2>
+
+    <div class="container">
+       <div class="border rounded p-4 m-4">
+        
+              <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Serial No.</th>
+                      <th>Product</th>
+                      <th>Price</th>
+                      <th>Quantity</th>
+                      <th>Total</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                      {% for product in products %}
+                      <tr>
+                          <td>{{ forloop.counter }}</td>
+                          <td>{{ product.name }}</td>
+                          <td>{{ product.price }}$</td>
+                          <td>{{ product|cart_quantity:request.session.cart }}</td>
+                          <td>{{ product|total_price:request.session.cart }}$</td>
+                      </tr>
+                      {% endfor %}
+                  </tbody>
+                  <tfoot>
+                      <tr>
+                          <th colspan="4" class="text-center">Total</th>
+                          <th>{{ products|total_cart_price:request.session.cart }}$</th>
+                      </tr>
+                  </tfoot>
+              </table>
+
+              <div class="m-3 p-3">
+                  <a href="#" class="btn btn-danger nav_btn col-lg-2 float-end" data-bs-toggle="modal" data-bs-target="#CheckoutModal">Check out</a>
+              </div>
+        {% else %}
+            <!-- Empty cart message -->
+            <div class="text-center py-5 mt-5 pt-5">
+                <h4>Your cart is empty 🛒</h4>
+                <a href="/menu" class="btn btn-danger mt-3">Browse Menu</a>
+            </div>
+        {% endif %}
+       </div>
+    </div>
+</div>
+
+<!-- Checkout Modal -->
+<div class="modal fade" id="CheckoutModal" tabindex="-1" aria-labelledby="CheckoutModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold" id="CheckoutModalLabel">Checkout</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+          {% if user.is_authenticated %}
+            <form method="post" action="/checkout">
+              {% csrf_token %}
+              <input type="hidden" name="itemsJson" id="itemsJson">
+              <input type="hidden" id="amt" name="amt">
+
+              <div class="form-group mt-2">
+                <label for="inputname">Name</label>
+                <input type="text" class="form-control" id="name" name="name"  required>
+              </div>
+
+              <div class="form-group mt-2">
+                <label for="inputEmail4">Email</label>
+                <input type="email" class="form-control" id="email" name="email" placeholder="Email" value="{{ user.email }} " readonly>
+              </div>
+
+              <div class="form-group mt-2">
+                <label for="inputAddress">Address</label>
+                <input type="text" class="form-control" id="address1" name="address1" required>
+              </div>
+
+              <div class="form-group mt-2">
+                <label for="inputCity">City</label>
+                <input type="text" class="form-control" id="city" name="city" required>
+              </div>
+
+              <div class="form-group mt-2">
+                <label for="inputZip">Phone Number</label>
+                <input type="number" class="form-control" id="phone" name="phone" required>
+              </div>
+
+              <button id="btn" type="submit" class="btn btn-danger mt-3">Place Order</button>
+            </form>
+          {% else %}
+            <p class="fs-5 fw-bold">Please sign in to continue.</p>
+          {% endif %}
+        
+
+
+
+
+
+
+      </div>
+      
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+{% endblock body %}
+
+
+

@@ -1,0 +1,87 @@
+{% extends 'base.html'%}
+
+{% block title %}
+otp_verification
+{% endblock title %}
+{% block body %}
+
+
+{% comment %} <div class="container mt-5">
+    <h2>Verify Your Account</h2>
+    <form method="post" action="{% url 'verify-otp' %}">
+        {% csrf_token %}
+        <input type="hidden" name="email" value="{{ email }}">
+        <div class="mb-3">
+            <label for="otp" class="form-label">OTP</label>
+            <input type="text" class="form-control" id="otp" name="otp" maxlength="4" pattern="[0-9]{4}" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Verify OTP</button>
+        <a class="nav-link active hover_color" href="{% url 'resend-otp' %}?email={{ email }}">Resend OTP</a>
+
+
+
+    </form>
+</div> {% endcomment %}
+
+
+
+
+
+
+
+
+
+<div class="container-fluid contact col-lg-6 bg-light mb-5 mt-5">
+    <h2 class="text-center mt-5">Verify Your Account</h2>
+    <div class="container mb-5">
+
+
+
+
+        <form method="post" action="{% url 'verify-otp' %}">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="exampleInputEmail1" class="form-label">Email address</label>
+                <input type="email" class="form-control" name="email"  aria-describedby="emailHelp"
+                    value="{{ email }}" readonly>
+
+                <div id="emailHelp" class="form-text">We'll never share your email with anyone else.</div>
+            </div>
+            <div class="mb-3">
+                <label for="otp" class="form-label">OTP</label>
+                <input type="text" class="form-control" placeholder="Enter your 4-Digit OTP" id="otp" name="otp" maxlength="4"
+                    pattern="[0-9]{4}" required>
+            </div>
+            <p class="text-end mt-3">
+                Didn't receive the OTP?
+                <a href="{% url 'resend-otp' %}?email={{ email }}"
+                    class="btn btn-link p-0 fw-bold text-decoration-none text-danger"> Resend </a>
+            </p>
+
+
+            <div class="d-flex justify-content-center mt-3">
+                <button type="submit" class="btn btn-danger w-75">Verify OTP</button>
+            </div>
+
+            <!-- Resend OTP as a button-style link -->
+
+
+        </form>
+
+
+    </div>
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+{% endblock body %}

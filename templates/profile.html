@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile Page{% endblock title %}
+
+{% block body %}
+{% if items_with_status %}
+<section id="portfolio" class="portfolio">
+  <div class="container box-shadow: none;">
+    <h1 class="text-center my-3">My Orders</h1>
+
+    <table class="table table-striped " >
+      <thead>
+        <tr>
+          <th scope="col">Order ID</th>
+          <th scope="col">Name</th>
+          <th scope="col">Products</th>
+          <th scope="col">Total Amount</th>
+          <th scope="col">Address</th>
+          <th scope="col">Phone Number</th>
+          <th scope="col">Order Status</th>
+
+          <th scope="col">Order Placement Time</th>
+        </tr>
+      </thead>
+      <tbody  >
+        {% for entry in items_with_status %}
+          {% with i=entry.order %}
+            <tr style="box-shadow: none; !important">
+              <th style="box-shadow: none; !important" scope="row">{{ i.order_id }}</th>
+              <td style="box-shadow: none; !important">{{ i.name }}</td>
+              <td style="box-shadow: none; !important">
+                <ul>
+                  {% for product in entry.order_items %}
+                    <li>{{ product.name }} x{{ product.quantity }} - {{ product.price }} $</li>
+                  {% endfor %}
+                </ul>
+              </td>
+              <td style="box-shadow: none; !important">{{ i.amount }}$</td>
+              <td style="box-shadow: none; !important">{{ i.address }}</td>
+              <td style="box-shadow: none; !important">{{ i.phone }}</td>
+
+              {% with latest=entry.status.0 %}
+                <td style="box-shadow: none; !important">{{ latest.get_update_desc_display }}</td>
+                
+
+                <td style="box-shadow: none; !important">{{ latest.timestamp|date:"F j, Y, g:i A" }}</td>
+
+              {% endwith %}
+            </tr>
+          {% endwith %}
+        {% endfor %}
+      </tbody>
+    </table>
+{% else %}
+  <div class="text-center my-5 mt-5 pt-5">
+    <h4 class="text-bold">You have no orders yet.</h4>
+    <a href="/menu" class="btn btn-danger mt-3">Start Ordering</a>
+  </div>
+{% endif %}
+  </div>
+</section>
+{% endblock body %}
